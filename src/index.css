@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: #05070A;
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #05070A;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255,20,147,0.4);
+    border-radius: 2px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255,20,147,0.7);
+  }
+}
+
+@layer utilities {
+  .text-pink-primary { color: #FF1493; }
+  .border-pink-primary { border-color: #FF1493; }
+  .bg-pink-faint { background-color: rgba(255,20,147,0.08); }
+  .bg-pink-primary { background-color: #FF1493; }
+
+  .glow-pink {
+    box-shadow: 0 0 20px rgba(255,20,147,0.35), 0 0 60px rgba(255,20,147,0.1);
+  }
+  .glow-pink-sm {
+    box-shadow: 0 0 10px rgba(255,20,147,0.3);
+  }
+  .glow-pink-text {
+    text-shadow: 0 0 20px rgba(255,20,147,0.8), 0 0 40px rgba(255,20,147,0.4);
+  }
+  .border-pink-glow {
+    border-color: rgba(255,20,147,0.35);
+  }
+
+  .card-base {
+    background: #0B1018;
+    border: 1px solid rgba(255,20,147,0.2);
+    border-radius: 8px;
+  }
+
+  .scanline::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(255,20,147,0.6), transparent);
+    animation: scan 4s linear infinite;
+    pointer-events: none;
+  }
+
+  .font-orbitron { font-family: 'Orbitron', sans-serif; }
+  .font-rajdhani { font-family: 'Rajdhani', sans-serif; }
+}
+
+@keyframes scan {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(500px); }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.75; }
+  94% { opacity: 1; }
+  96% { opacity: 0.9; }
+  97% { opacity: 1; }
+}
+
+@keyframes ping-pink {
+  0% { transform: scale(1); opacity: 1; }
+  75%, 100% { transform: scale(2); opacity: 0; }
+}
+
+.animate-flicker { animation: flicker 5s ease-in-out infinite; }
+.animate-ping-pink { animation: ping-pink 1.5s cubic-bezier(0,0,0.2,1) infinite; }
